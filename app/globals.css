@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-asfalto: #1f2328;
+  --color-asfalto-claro: #2d333b;
+  --color-faixa: #f5c518;
+  --color-certo: #1a7f37;
+  --color-errado: #cf222e;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f6f7f9;
+  color: #1f2328;
+}
