@@ -1,35 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ROTULO_DIFICULDADE, type Dificuldade, type Questao } from "@/lib/tipos";
+import type { Dificuldade, Questao } from "@/lib/tipos";
 import { lerProgresso, registrarResposta, type Progresso } from "@/lib/progresso";
-import Placa from "@/components/Placa";
+import CartaoQuestao, { embaralhar, montarAlternativas, type Alternativa } from "@/components/CartaoQuestao";
 
 type FiltroDif = "todas" | Dificuldade;
 type FiltroStatus = "todas" | "novas" | "revisar";
 
-interface Alternativa {
-  texto: string;
-  correta: boolean;
-}
 
-function embaralhar<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function montarAlternativas(q: Questao): Alternativa[] {
-  return embaralhar([
-    { texto: q.correta, correta: true },
-    ...q.incorretas.map((t) => ({ texto: t, correta: false })),
-  ]);
-}
-
-const LETRAS = ["A", "B", "C", "D"];
 
 export default function Treino({ questoes }: { questoes: Questao[] }) {
   const [progresso, setProgresso] = useState<Progresso>({});
@@ -93,21 +72,6 @@ export default function Treino({ questoes }: { questoes: Questao[] }) {
     setAlternativas(fila[n] ? montarAlternativas(fila[n]) : []);
   }
 
-  // Atalhos de teclado: 1-4 / A-D para responder, Enter para avançar
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      const k = e.key.toUpperCase();
-      const idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETRAS.indexOf(k);
-      if (!respondeu && idx >= 0 && idx < alternativas.length) responder(idx);
-      else if (respondeu && (e.key === "Enter" || e.key === " ")) {
-        e.preventDefault();
-        proxima();
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
   if (!pronto) return <div className="text-sm text-gray-500">Carregando…</div>;
 
   return (
@@ -158,63 +122,19 @@ export default function Treino({ questoes }: { questoes: Questao[] }) {
       )}
 
       {atual && (
-        <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <div className="mb-3 flex items-center gap-2 text-xs">
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">
-              {ROTULO_DIFICULDADE[atual.dificuldade]}
+        <CartaoQuestao
+          questao={atual}
+          alternativas={alternativas}
+          escolhida={escolhida}
+          onResponder={responder}
+          onProxima={proxima}
+          etiqueta={
+            <span className="text-gray-400">
+              #{atual.numero}
+              {atual.parte === 2 ? " · Teste seus conhecimentos" : ""}
             </span>
-            <span className="text-gray-400">#{atual.numero}{atual.parte === 2 ? " · Teste seus conhecimentos" : ""}</span>
-          </div>
-
-          {atual.placa && <Placa codigo={atual.placa} />}
-
-          <h2 className="text-lg font-medium leading-snug">{atual.enunciado}</h2>
-
-          <ol className="mt-4 space-y-2">
-            {alternativas.map((alt, i) => {
-              let estilo = "border-gray-200 hover:border-gray-400 hover:bg-gray-50";
-              if (respondeu) {
-                if (alt.correta) estilo = "border-certo bg-green-50";
-                else if (i === escolhida) estilo = "border-errado bg-red-50";
-                else estilo = "border-gray-200 opacity-60";
-              }
-              return (
-                <li key={i}>
-                  <button
-                    onClick={() => responder(i)}
-                    disabled={respondeu}
-                    className={`flex w-full items-start gap-3 rounded-lg border-2 p-3 text-left transition ${estilo}`}
-                  >
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold">
-                      {LETRAS[i]}
-                    </span>
-                    <span>{alt.texto}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-
-          {respondeu && (
-            <div className="mt-4 space-y-3">
-              <div
-                className={`rounded-lg p-3 text-sm ${
-                  alternativas[escolhida!].correta ? "bg-green-50 text-green-900" : "bg-red-50 text-red-900"
-                }`}
-              >
-                <div className="font-semibold">
-                  {alternativas[escolhida!].correta ? "Acertou!" : "Não foi dessa vez."}
-                </div>
-                <p className="mt-1">{atual.comentario}</p>
-              </div>
-              <div className="flex justify-end">
-                <button onClick={proxima} className="rounded-lg bg-asfalto px-4 py-2 text-white hover:bg-asfalto-claro">
-                  Próxima →
-                </button>
-              </div>
-            </div>
-          )}
-        </article>
+          }
+        />
       )}
 
       <p className="text-center text-xs text-gray-400">Atalhos: 1–4 ou A–D para responder · Enter para avançar</p>

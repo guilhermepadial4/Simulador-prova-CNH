@@ -1,6 +1,7 @@
 import { modulos, todasQuestoes } from "@/lib/questoes";
 import ListaModulos from "@/components/ListaModulos";
 import CartaoSimulado from "@/components/CartaoSimulado";
+import CartaoRevisao from "@/components/CartaoRevisao";
 
 export default function Home() {
   const lista = modulos().map(({ numero, nome, slug, descricao, total, ids }) => ({
@@ -19,15 +20,13 @@ export default function Home() {
       </section>
 
       <CartaoSimulado />
+      <CartaoRevisao />
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Treino por módulo</h2>
         <ListaModulos modulos={lista} />
       </section>
 
-      <section className="rounded-xl border border-dashed border-gray-300 p-4 text-sm text-gray-500">
-        Em breve: revisão inteligente (repetição espaçada) e estatísticas por tema.
-      </section>
     </div>
   );
 }

@@ -19,7 +19,8 @@ export default function Creditos() {
           (Senatran), Ministério dos Transportes, programa CNH do Brasil (2025).
         </p>
         <p>
-          <strong>Figuras das placas:</strong> Wikimedia Commons. Cada figura abaixo tem sua origem, autoria e
+          <strong>Figuras das placas:</strong> Wikimedia Commons (regulamentação e advertência) e desenhos
+          próprios simplificados (serviços auxiliares e turísticas). Cada figura abaixo tem sua origem, autoria e
           licença.
         </p>
       </section>
@@ -31,9 +32,13 @@ export default function Creditos() {
             <div className="min-w-0">
               <div className="font-medium">{codigo}</div>
               <div className="truncate text-gray-500">
-                <a href={f.origem} className="underline" target="_blank" rel="noreferrer">
-                  {f.origem.replace("https://commons.wikimedia.org/wiki/", "")}
-                </a>{" "}
+                {f.origem.startsWith("http") ? (
+                  <a href={f.origem} className="underline" target="_blank" rel="noreferrer">
+                    {f.origem.replace("https://commons.wikimedia.org/wiki/", "")}
+                  </a>
+                ) : (
+                  f.origem
+                )}{" "}
                 · {f.autoria} · {f.licenca}
               </div>
             </div>

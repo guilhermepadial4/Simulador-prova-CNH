@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
         <footer className="mx-auto max-w-3xl px-4 pb-8 text-xs text-gray-400">
-          Questões: Senatran (Banco Nacional de Questões v1.0) · Placas: Wikimedia Commons ·{" "}
+          Questões: Senatran (Banco Nacional de Questões v1.0) · Placas: Wikimedia Commons e desenhos próprios ·{" "}
           <Link href="/creditos" className="underline hover:text-gray-600">créditos</Link>
         </footer>
       </body>
