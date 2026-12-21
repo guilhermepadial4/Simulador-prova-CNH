@@ -13,6 +13,11 @@ function elegivel(q: Questao) {
 
 const POOL = todasQuestoes().filter(elegivel);
 
+/** Ids que podem aparecer sem prejuízo (placas com figura). */
+export function idsElegiveis(): string[] {
+  return POOL.map((q) => q.id);
+}
+
 function normalizar(t: string) {
   return t.toLowerCase().replace(/[^a-z0-9à-ú]+/g, " ").trim();
 }

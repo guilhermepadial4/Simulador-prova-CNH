@@ -159,6 +159,11 @@
   "autoria": "Departamento Nacional de Infraestrutura de Transportes",
   "licenca": "Public domain"
  },
+ "DEF-01": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
  "R-1": {
   "origem": "https://commons.wikimedia.org/wiki/File:Brasil_R-1.svg",
   "autoria": "ver página do arquivo",
@@ -353,5 +358,75 @@
   "origem": "https://commons.wikimedia.org/wiki/File:Brasil_R-9.svg",
   "autoria": "Amateria1121",
   "licenca": "CC BY-SA 3.0"
+ },
+ "SAU-06": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-08": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-09": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-10": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-12": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-13": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-18": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-21": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "SAU-26": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "TAR-03": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "THC-05": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "THC-11": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "TNA-05": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
+ },
+ "TNA-06": {
+  "origem": "desenho próprio (scripts/desenhar_placas.py)",
+  "autoria": "Simulador CNH",
+  "licenca": "desenho simplificado, baseado na descrição da questão"
  }
 }
